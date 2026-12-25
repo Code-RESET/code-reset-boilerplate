@@ -7,6 +7,13 @@
 // ============================================================
 
 const CACHE_VERSION = "code-reset-v2";
+
+// En GitHub Pages todas las apps comparten dominio y, por lo tanto, cachés.
+// El prefijo sale de la carpeta de la app (ej. "/mi-app/|"): así cada una
+// solo lee y borra lo suyo, sin configurar nada en cada proyecto.
+const CACHE_PREFIX = new URL(self.registration.scope).pathname + "|";
+const CACHE_NAME = CACHE_PREFIX + CACHE_VERSION;
+
 const CORE_ASSETS = [
   "./",
   "./index.html",
@@ -23,7 +30,7 @@ const CORE_ASSETS = [
 
 self.addEventListener("install", (event) => {
   event.waitUntil(
-    caches.open(CACHE_VERSION).then((cache) => cache.addAll(CORE_ASSETS))
+    caches.open(CACHE_NAME).then((cache) => cache.addAll(CORE_ASSETS))
   );
   self.skipWaiting();
 });
@@ -32,7 +39,7 @@ self.addEventListener("activate", (event) => {
   event.waitUntil(
     caches.keys().then((keys) =>
       Promise.all(
-        keys.filter((k) => k !== CACHE_VERSION).map((k) => caches.delete(k))
+        keys.filter((k) => k.startsWith(CACHE_PREFIX) && k !== CACHE_NAME).map((k) => caches.delete(k))
       )
     )
   );
@@ -46,6 +53,6 @@ self.addEventListener("fetch", (event) => {
   }
 
   event.respondWith(
-    caches.match(event.request).then((cached) => cached || fetch(event.request))
+    caches.match(event.request, { cacheName: CACHE_NAME }).then((cached) => cached || fetch(event.request))
   );
 });
