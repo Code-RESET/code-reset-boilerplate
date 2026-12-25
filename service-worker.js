@@ -7,13 +7,6 @@
 // ============================================================
 
 const CACHE_VERSION = "code-reset-v2";
-
-// En GitHub Pages todas las apps comparten dominio y, por lo tanto, cachés.
-// El prefijo sale de la carpeta de la app (ej. "/mi-app/|"): así cada una
-// solo lee y borra lo suyo, sin configurar nada en cada proyecto.
-const CACHE_PREFIX = new URL(self.registration.scope).pathname + "|";
-const CACHE_NAME = CACHE_PREFIX + CACHE_VERSION;
-
 const CORE_ASSETS = [
   "./",
   "./index.html",
@@ -27,6 +20,12 @@ const CORE_ASSETS = [
   "./assets/icon-192.png",
   "./assets/icon-512.png"
 ];
+
+// En GitHub Pages todas las apps comparten dominio y, por lo tanto, cachés.
+// El prefijo sale de la carpeta de la app (ej. "/mi-app/|"): así cada una
+// solo lee y borra lo suyo, sin configurar nada en cada proyecto.
+const CACHE_PREFIX = new URL(self.registration.scope).pathname + "|";
+const CACHE_NAME = CACHE_PREFIX + CACHE_VERSION;
 
 self.addEventListener("install", (event) => {
   event.waitUntil(
