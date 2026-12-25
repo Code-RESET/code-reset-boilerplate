@@ -6,7 +6,7 @@
 // archivos base para forzar actualización en los teléfonos.
 // ============================================================
 
-const CACHE_VERSION = "code-reset-v1";
+const CACHE_VERSION = "code-reset-v2";
 const CORE_ASSETS = [
   "./",
   "./index.html",
@@ -16,7 +16,7 @@ const CORE_ASSETS = [
   "./js/auth.js",
   "./js/firebase-config.js",
   "./js/modules/dashboard.js",
-  "./assets/logo.svg",
+  "./assets/logo-code-reset.png",
   "./assets/icon-192.png",
   "./assets/icon-512.png"
 ];

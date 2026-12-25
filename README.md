@@ -9,7 +9,7 @@ Esqueleto base para arrancar cualquier proyecto nuevo de Code-Reset: PWA en HTML
 3. Para cada proyecto nuevo: "Use this template" → nombra el repo del cliente → clona.
 4. Edita `js/firebase-config.js` con el `firebaseConfig` real del proyecto (Firebase Console → Configuración del proyecto → Tus apps → SDK config).
 5. Cambia `<p id="app-name-slot">` en `index.html` por el nombre real de la app.
-6. Reemplaza `assets/logo.svg`, `icon-192.png` e `icon-512.png` si el cliente pide su propia marca (por default se usa la identidad Code-Reset).
+6. Reemplaza `assets/logo-code-reset.png`, `icon-192.png` e `icon-512.png` si el cliente pide su propia marca (por default se usa la identidad Code-Reset).
 7. Activa GitHub Pages (Settings → Pages → rama `main`, carpeta `/root`).
 8. Sube el cambio de `CACHE_VERSION` en `service-worker.js` cada vez que actualices archivos base, para que los teléfonos ya instalados jalen la versión nueva.
 
